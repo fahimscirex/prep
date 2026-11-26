@@ -134,6 +134,23 @@ a.row .t,.rowlink .t{text-decoration:underline;text-decoration-color:var(--rule-
   .alt-row .go{display:none}
 }
 
+/* ═══════ final syllabus ═══════ */
+.syl{list-style:none;margin:0;padding:0;max-width:var(--measure);border-top:1px solid var(--rule)}
+.syl li{display:grid;grid-template-columns:92px 82px minmax(0,1fr) auto;gap:4px 18px;
+  align-items:baseline;padding:15px 0;border-bottom:1px solid var(--rule)}
+.syl .when{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--ink)}
+.syl .what{color:var(--ink-2);font-size:.95rem;line-height:1.5}
+.syl .what b{display:block;font-weight:500;color:var(--ink);font-size:1.02rem}
+.syl .st{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);white-space:nowrap}
+.syl .st.ok{color:var(--ink)}
+.grp .note{margin:12px 0 0;color:var(--ink-3);font-size:.88rem}
+@media (max-width:639px){
+  .syl li{grid-template-columns:auto auto minmax(0,1fr)}
+  .syl .what{grid-column:1 / -1}
+  .syl .st{grid-column:3;justify-self:end;grid-row:1}
+}
+
 /* ═══════ highlighter, ported from the guide ═══════ */
 mark{background:linear-gradient(to bottom,transparent 10%,var(--hi) 10%,var(--hi) 92%,transparent 92%);
   color:inherit;padding:0 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
@@ -184,6 +201,18 @@ footer p{margin:0;color:var(--ink-3);font-size:.9rem;line-height:1.6}
   </header>
 
   <main id="main">
+    <section class="grp" id="syllabus">
+      <h2 class="lbl">Final syllabus</h2>
+      <ol class="syl">
+        <li><span class="when">Sun 29 Nov</span><span class="code">MKT4105</span><span class="what"><b>Sales Management</b> Slides 1 to 9: Module 1 and chapters 2 to 9 (law and ethics, selling process, key accounts, recruitment to pay)</span><a class="st ok" href="final/MKT4105.html">Guide ready &rarr;</a></li>
+        <li><span class="when">Tue 1 Dec</span><span class="code">MKT4101</span><span class="what"><b>Services Marketing</b> Every slide on Drive: Zeithaml 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, Lovelock 2, and the important topics deck</span><a class="st ok" href="final/MKT4101.html">Guide ready &rarr;</a></li>
+        <li><span class="when">Thu 3 Dec</span><span class="code">MKT4103</span><span class="what"><b>Pricing Strategies</b> All slides from the WhatsApp group, modules 01 to 10: introduction, cost, manufacturers', services, inflation and shortage, profit sensitivity, psychological, segmentation, competition, PLC</span><span class="st">Coming</span></li>
+        <li><span class="when">Mon 7 Dec</span><span class="code">MKT4102</span><span class="what"><b>International Marketing</b> Cateora chapters 1 to 7, plus 2 slides</span><span class="st">Coming</span></li>
+        <li><span class="when">Wed 9 Dec</span><span class="code">MKT4104</span><span class="what"><b>Integrated Marketing Communication</b> Everything after the midterm</span><span class="st">Coming</span></li>
+      </ol>
+      <p class="note">All exams at 9:00. Syllabus as given in the class chat.</p>
+    </section>
+
     <section class="grp">
       <h2 class="lbl">Class test</h2>
       <ol class="courses">

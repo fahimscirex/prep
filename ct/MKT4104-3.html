@@ -50,6 +50,8 @@
 @media (prefers-color-scheme:dark){ :root:has(#flip:checked){--paper:#fdfcfa;--band:#f8f3ef;--well:#f2ede8;--ink:#1b1917;--ink-2:#56514b;--ink-3:#6f6a63;--rule:#e7e1da;--rule-strong:#cec6bc;--hi:#fbefa2;--hi-edge:#f2dd72} }
 
 *,*::before,*::after{box-sizing:border-box}
+/* own selection colour: some browsers default to a pale one that vanishes on light paper */
+::selection{background:var(--ink);color:var(--paper)}
 html{-webkit-text-size-adjust:100%;background:var(--paper);font-size:calc(100% * var(--fs))}
 /* reader text size: four steps, no JS. The readable scale is rem-based, so
    moving the root size moves all of it. #fs2 (or none) checked = 1. */
@@ -683,7 +685,7 @@ body:has(#sheet:target) .nav a[href="#sheet"] {
 /* ═══════ print: A4, one chapter per sheet ═══════ */
 @page{size:A4 portrait;margin:16mm 15mm}
 @media print{
-  :root{--paper:#fff;--band:#f4f4f4;--well:#fff;--ink:#000;--ink-2:#333;--ink-3:#666;
+  :root,:root:has(#flip:checked){--paper:#fff;--band:#f4f4f4;--well:#fff;--ink:#000;--ink-2:#333;--ink-3:#666;
     --rule:#ccc;--rule-strong:#999;--hi:#eee;--hi-edge:#ccc}
   /* paper keeps its own type scale, whatever the reader picked on screen */
   html{font-size:100%}

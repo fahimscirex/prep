@@ -36,6 +36,8 @@
 @media (prefers-color-scheme:dark){ :root:has(#flip:checked){--paper:#fdfcfa;--band:#f8f3ef;--well:#f2ede8;--ink:#1b1917;--ink-2:#56514b;--ink-3:#6f6a63;--rule:#e7e1da;--rule-strong:#cec6bc;--hi:#fbefa2;--hi-edge:#f2dd72} }
 
 *,*::before,*::after{box-sizing:border-box}
+/* own selection colour: some browsers default to a pale one that vanishes on light paper */
+::selection{background:var(--ink);color:var(--paper)}
 html{-webkit-text-size-adjust:100%;background:var(--paper)}
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.01ms!important;transition-duration:.01ms!important}
@@ -165,7 +167,7 @@ footer p{margin:0;color:var(--ink-3);font-size:.9rem;line-height:1.6}
 
 @page{size:A4 portrait;margin:16mm 15mm}
 @media print{
-  :root{--paper:#fff;--ink:#000;--ink-2:#333;--ink-3:#666;--rule:#ccc;--rule-strong:#999}
+  :root,:root:has(#flip:checked){--paper:#fff;--band:#f4f4f4;--well:#fff;--ink:#000;--ink-2:#333;--ink-3:#666;--rule:#ccc;--rule-strong:#999;--hi:#eee;--hi-edge:#ccc}
   .topbar,.skip{display:none!important}
   .inner{padding:0;max-width:none}
   body{font:400 10.5pt/1.5 var(--serif)}
